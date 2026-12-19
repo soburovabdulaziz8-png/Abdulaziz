@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_UZ // Xakerlar Akademiyasi [GEMINI]</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+    <div class="crt-scanline"></div>
+
+    <!-- QURILISH JARAYONI INDIKATORI -->
+    <div id="build-status-bar">
+        <span>[■] TIZIM QURILMOQDA:</span>
+        <div class="progress-track"><div id="build-progress-fill"></div></div>
+        <span id="build-percent">0%</span>
+    </div>
+
+    <!-- 4-FUNKSIYA: RADAR -->
+    <div id="radar-overlay">
+        <div class="radar-sweep"></div>
+        <div class="radar-text">
+            <strong>[RADAR_SCANNER]</strong><br>
+            HOST: 192.168.0.104<br>
+            PORT 22: OCHIQ (SSH)<br>
+            PORT 443: SHIFRLANGAN<br>
+            STATUS: KUZATUVDA
+        </div>
+    </div>
+
+    <!-- 9-FUNKSIYA: PAROL BUZISH -->
+    <div id="brute-box">
+        <div class="box-title">[BRUTE-FORCE HUJUM]</div>
+        <div id="brute-text">A9#kL2$pQ8</div>
+        <div class="box-sub">Parol kombinatsiyasi tekshirilmoqda...</div>
+    </div>
+
+    <!-- BILDIRISHNOMA -->
+    <div id="toast">Tizim tayyor</div>
+
+    <!-- YUQORI PANEL -->
+    <header class="buildable">
+        <div class="logo-box">
+            <span class="cube-icon">■</span>
+            <div>
+                <div class="logo-title">CYBER_UZ</div>
+                <div class="logo-sub">ROOT ACCESS // v4.0</div>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" onclick="openTab('about', this)">[01] Xakerlar</button>
+            <button class="nav-btn" onclick="openTab('methods', this)">[02] Buzish Usullari</button>
+            <button class="nav-btn" onclick="openTab('tools', this)">[03] Qurollar</button>
+            <button class="nav-btn gemini-btn" onclick="openTab('gemini', this)">★ GEMINI ★</button>
+            <button class="nav-btn" onclick="openTab('fun', this)">[04] 10 ta Funksiya (F1-F12)</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO BANNER -->
+        <div class="hero-box buildable">
+            <div class="hero-tag">[XAVFSIZLIK PROTOKOLI FAOLLASHTIRILDI]</div>
+            <h1 class="glitch-title" data-text="KIBER DUNYO VA XAKERLAR SIRLARI">KIBER DUNYO VA XAKERLAR SIRLARI</h1>
+            <p>Tizimlar qanday himoyalanadi, kiberhujumlar qanday amalga oshiriladi va xakerlar qaysi vositalardan foydalanishini o'rganing. <b>F5</b> tugmasini bosing — kursorlar butun saytni boshidan qurib chiqadi!</p>
+            <div class="hero-stats">
+                <div class="stat-block"><span>TIZIM HOLATI:</span> <strong>ONLAYN</strong></div>
+                <div class="stat-block"><span>SHIFRLASH:</span> <strong>AES-256</strong></div>
+                <div class="stat-block"><span>QURUVCHI BOTLAR:</span> <strong>F5 (YOQ) / F6 (O'CH)</strong></div>
+            </div>
+        </div>
+
+        <!-- 1-BO'LIM: XAKERLAR HAQIDA -->
+        <section id="about" class="section active">
+            <h2 class="section-heading buildable">> [01] XAKERLAR KIMLAR VA ULARNING TOIFALARI</h2>
+            <div class="grid">
+                <div class="card buildable">
+                    <div class="card-badge">DARAJA: QONUNIY</div>
+                    <h3>[■] Oq Shlyapali Xakerlar (White Hat)</h3>
+                    <p>Bular axborot xavfsizligi muhandislari (Pentesterlar). Ular banklar, davlat idoralari va yirik kompaniyalar ruxsati bilan tizimlarni tekshirib, zaif joylarni yopishadi.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge danger">DARAJA: XAVFLI</div>
+                    <h3>[■] Qora Shlyapali Xakerlar (Black Hat)</h3>
+                    <p>Shaxsiy boylik orttirish yoki zarar yetkazish maqsadida tizimlarga noqonuniy kiruvchi kiberjinoyatchilar. Ular viruslar yaratish va ma'lumot o'g'irlash bilan shug'ullanadi.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge warn">DARAJA: NEYTRAL</div>
+                    <h3>[■] Kulrang Shlyapali Xakerlar (Grey Hat)</h3>
+                    <p>Ruxsatsiz tizimni tekshirib ko'rishadi, ammo ma'lumotlarni o'g'irlashmaydi. Topilgan xatolik haqida kompaniyaga xabar berib, mukofot (Bug Bounty) olishadi.</p>
+                </div>
+            </div>
+
+            <!-- JONLI TERMINAL -->
+            <div class="terminal-wrapper buildable">
+                <div class="terminal-bar">
+                    <span>■ ROOT@CYBER-UZ:~ (INTERAKTIV TERMINAL)</span>
+                    <span>[BASH v5.2]</span>
+                </div>
+                <div id="hacker-terminal">
+                    <div id="terminal-output">
+                        <div>[TIZIM] Xush kelibsiz! Buyruqlarni kiriting: <b>help</b>, <b>scan</b>, <b>hack</b>, <b>ip</b>, <b>gemini</b>, <b>clear</b></div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span>root@cyber-uz:~#</span>
+                        <input type="text" id="terminal-input" placeholder="Buyruq yozing va Enter bosing..." autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-BO'LIM: QANDAY BUZISHADI -->
+        <section id="methods" class="section">
+            <h2 class="section-heading buildable">> [02] XAKERLAR TIZIMLARGA QANDAY BUZIB KIRISHADI?</h2>
+            <div class="grid">
+                <div class="card buildable">
+                    <div class="card-badge">USUL #01</div>
+                    <h3>Fishing (Phishing Hujumi)</h3>
+                    <p>Mashhur sayt yoki bank sahifasining 100% o'xshash nusxasini yaratib, foydalanuvchiga soxta havola yuborish. Foydalanuvchi parolini kiritishi bilan ma'lumot xakerga uzatiladi.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">USUL #02</div>
+                    <h3>SQL Inyeksiya (SQL Injection)</h3>
+                    <p>Veb-saytning qidiruv yoki kirish maydonlariga maxsus SQL kodlarini kiritish orqali serverdagi barcha foydalanuvchilar bazasini qo'lga kiritish.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">USUL #03</div>
+                    <h3>Brute-Force (Parol Tanlash)</h3>
+                    <p>Maxsus avtomatlashtirilgan dasturlar yordamida soniyasiga millionlab parol kombinatsiyalarini terib ko'rib, oddiy parollarni buzish.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">USUL #04</div>
+                    <h3>DDoS Hujumlari</h3>
+                    <p>Minglab zararlangan kompyuterlar (Botnet) orqali bitta serverga bir vaqtda millionlab so'rov yuborib, saytni butunlay ishdan chiqarish.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">USUL #05</div>
+                    <h3>Ijtimoiy Muhandislik</h3>
+                    <p>Kompyuterni emas, insonni aldash san'ati. Xaker o'zini xavfsizlik xodimi deb tanishtirib, foydalanuvchidan SMS kodlarni o'zi so'rab oladi.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">USUL #06</div>
+                    <h3>Man-in-the-Middle (MITM)</h3>
+                    <p>Ochiq va himoyalanmagan Wi-Fi tarmoqlarida foydalanuvchi va router o'rtasiga tushib olib, yuborilayotgan barcha parol va xabarlarni o'qish.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-BO'LIM: QUROLLAR VA DASTURLAR -->
+        <section id="tools" class="section">
+            <h2 class="section-heading buildable">> [03] XAKERLAR NIMALARDAN FOYDALANISHADI?</h2>
+            <div class="grid">
+                <div class="card buildable">
+                    <div class="card-badge">OS // TIZIM</div>
+                    <h3>Kali Linux & Parrot OS</h3>
+                    <p>Kiberxavfsizlik va tizimlarni test qilish uchun maxsus yaratilgan Linux distributivlari. Ichida 600 dan ortiq tayyor kiber-qurollar jamlangan.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">SKANER</div>
+                    <h3>Nmap (Network Mapper)</h3>
+                    <p>Tarmoqdagi kompyuterlarni, ochiq portlarni, ishlayotgan server dasturlarini va xavfsizlik devori (Firewall) holatini aniqlovchi asosiy dastur.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">EKSPLOYT</div>
+                    <h3>Metasploit Framework</h3>
+                    <p>Tizimlardagi ma'lum zaifliklarni tekshirish va ularga kirish kodlarini (payload) yaratish uchun ishlatiladigan eng mashhur platforma.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">TRAFIK</div>
+                    <h3>Wireshark</h3>
+                    <p>Internet tarmog'idan o'tayotgan har bir bayt ma'lumotni jonli ravishda ushlab olib, ichini tahlil qilish imkonini beruvchi dastur.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">VEB-XAVFSIZLIK</div>
+                    <h3>Burp Suite</h3>
+                    <p>Veb-saytlar va mobil ilovalarning server bilan almashadigan so'rovlarini ushlab olib o'zgartirish va zaiflik topish vositasi.</p>
+                </div>
+                <div class="card buildable">
+                    <div class="card-badge">DASTURLASH</div>
+                    <h3>Python, C++ va Bash</h3>
+                    <p>Tayyor dasturlar yetarli bo'lmaganda, xakerlar Python va C++ tillarida o'zlarining shaxsiy skaner va skriptlarini yozishadi.</p>
+                </div>
+            </div>
+        </section>
+

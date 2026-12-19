@@ -1,0 +1,398 @@
+/* BARCHA NARSANI 4 BURCHAK (MINECRAFT USLUBI) QILISH */
+* {
+    box-sizing: border-box;
+    border-radius: 0px !important;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #050505;
+    --neon-green: #00ff41;
+    --dark-green: #003b00;
+    --panel-bg: rgba(0, 20, 0, 0.9);
+    --border-style: 3px solid #00ff41;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--neon-green);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* MATRIX ORQA FON */
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.35;
+}
+
+/* QURUVCHI KURSORLAR */
+.builder-cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: var(--neon-green);
+    border: 2px solid #fff;
+    z-index: 9999;
+    pointer-events: none;
+    box-shadow: 0 0 10px var(--neon-green);
+    transition: top 0.3s ease, left 0.3s ease;
+}
+
+.builder-cursor::after {
+    content: "SYS_BOT";
+    position: absolute;
+    top: -18px;
+    left: 10px;
+    font-size: 10px;
+    background: #000;
+    padding: 1px 4px;
+    border: 1px solid var(--neon-green);
+}
+
+/* MINECRAFT REJIMI KLASSI */
+body.mc-mode * {
+    border-width: 4px !important;
+    border-style: outset !important;
+    border-color: #00ff41 #005500 #005500 #00ff41 !important;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 65, 0.08) 0px,
+        rgba(0, 255, 65, 0.08) 16px,
+        transparent 16px,
+        transparent 32px
+    ),
+    repeating-linear-gradient(
+        90deg,
+        rgba(0, 255, 65, 0.08) 0px,
+        rgba(0, 255, 65, 0.08) 16px,
+        transparent 16px,
+        transparent 32px
+    ) !important;
+}
+
+/* TARTIB VA MENYU */
+header {
+    background: #000;
+    border-bottom: var(--border-style);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 8px var(--neon-green);
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: #000;
+    color: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+/* GEMINI MAXSUS MENYU TUGMASI */
+.gemini-badge {
+    border: 2px dashed #00ff41;
+    background: #002200;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 2px #00ff41; }
+    50% { box-shadow: 0 0 15px #00ff41; }
+    100% { box-shadow: 0 0 2px #00ff41; }
+}
+
+/* ASOSIY KONTEYNER */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.4s steps(5);
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* KARTALAR VA BLOKLAR */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: var(--panel-bg);
+    border: var(--border-style);
+    padding: 20px;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0px var(--neon-green);
+}
+
+.card h3 {
+    border-bottom: 2px solid var(--neon-green);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.card p, .card ul {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #b8ffc9;
+}
+
+.card ul {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+/* 10 TA QIZIQARLI FUNKSIYA BOSHQARUV PANELI */
+.fun-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.fun-item {
+    background: #001100;
+    border: 2px solid var(--neon-green);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fun-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border: 1px solid var(--neon-green);
+}
+
+.status-dot.on {
+    background: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+}
+
+.key-select-box {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 12px;
+    background: #000;
+    padding: 8px;
+    border: 1px solid #005500;
+}
+
+select {
+    background: #000;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 3px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-small {
+    flex: 1;
+    background: #000;
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    padding: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-small:hover {
+    background: var(--neon-green);
+    color: #000;
+}
+
+/* TERMINAL OYNA */
+#hacker-terminal {
+    background: #000;
+    border: var(--border-style);
+    padding: 15px;
+    height: 250px;
+    overflow-y: auto;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.terminal-input-line {
+    display: flex;
+    margin-top: 10px;
+    border-top: 1px solid #004400;
+    padding-top: 8px;
+}
+
+.terminal-input-line input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--neon-green);
+    outline: none;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+/* 4. RADAR OYNASI */
+#radar-overlay {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 150px;
+    height: 150px;
+    border: 3px solid var(--neon-green);
+    background: rgba(0, 30, 0, 0.85);
+    z-index: 900;
+    overflow: hidden;
+    padding: 8px;
+    font-size: 11px;
+}
+
+.radar-line {
+    width: 100%;
+    height: 4px;
+    background: var(--neon-green);
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: scan 2s linear infinite;
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* 6. QIZIL XAVF SIRENA */
+body.alert-mode {
+    animation: alertFlash 0.5s infinite;
+}
+
+@keyframes alertFlash {
+    0%, 100% { box-shadow: inset 0 0 0px red; }
+    50% { box-shadow: inset 0 0 60px #ff0000; }
+}
+
+/* 7. TESKARI EKRAN */
+body.flip-mode {
+    transform: rotate(180deg);
+}
+
+/* 8. GLITCH EFFEKT */
+body.glitch-mode {
+    animation: glitchAnim 0.2s infinite;
+}
+
+@keyframes glitchAnim {
+    0% { transform: translate(0); }
+    25% { transform: translate(-3px, 2px); }
+    50% { transform: translate(3px, -2px); }
+    75% { transform: translate(-2px, -3px); }
+    100% { transform: translate(0); }
+}
+
+/* 9. PAROL BUZISH OYNASI */
+#brute-box {
+    display: none;
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: #000;
+    border: 3px solid var(--neon-green);
+    padding: 15px;
+    z-index: 950;
+    width: 260px;
+}
+
+/* 10. KURSOR IZI */
+.trail-pixel {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--neon-green);
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* BILDIRISHNOMA (TOAST) */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #000;
+    border: 2px solid var(--neon-green);
+    padding: 10px 20px;
+    z-index: 10000;
+    display: none;
+    box-shadow: 4px 4px 0 var(--neon-green);
+}
